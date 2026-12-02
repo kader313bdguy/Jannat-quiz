@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#16113a" />
+  <title>মহাকাশ অভিযান কুইজ - Solar System Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #140c36;
+      --bg-mid: #23165c;
+      --bg-bot: #0c1438;
+      --glass-bg: rgba(255, 255, 255, 0.09);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      --gold: #ffd43b;
+      --orange: #ff8c24;
+      --orange-dark: #d96408;
+      --green: #22c55e;
+      --green-dark: #15803d;
+      --text-main: #ffffff;
+      --text-soft: #dcd8ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Hind Siliguri', 'Fredoka', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Animated Space Background */
+    .space-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .nebula {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(65px);
+      opacity: 0.42;
+      animation: floatNebula 18s ease-in-out infinite alternate;
+    }
+
+    .nebula-1 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, #9333ea 0%, transparent 70%);
+      top: -80px;
+      left: -80px;
+    }
+
+    .nebula-2 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+      bottom: 5%;
+      right: -90px;
+      animation-delay: -6s;
+    }
+
+    .nebula-3 {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, #f97316 0%, transparent 70%);
+      bottom: -80px;
+      left: 15%;
+      opacity: 0.25;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatNebula {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, 20px) scale(1.12); }
+    }
+
+    .star-dot {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--dur) ease-in-out infinite;
+      opacity: 0.3;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.95; transform: scale(1.3); }
+    }
+
+    /* Main App Container */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      height: 100dvh;
+      max-height: 860px;
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Top Control Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .star-pill {
+      padding: 0 13px;
+      gap: 6px;
+      font-size: 1.08rem;
+      color: var(--gold);
+      min-width: 68px;
+      position: relative;
+    }
+
+    .star-pill.pop {
+      animation: starPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes starPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.24); box-shadow: 0 0 22px rgba(255, 212, 59, 0.7); }
+      100% { transform: scale(1); }
+    }
+
+    .progress-pill {
+      flex: 1;
+      flex-direction: column;
+      padding: 4px 12px;
+      gap: 3px;
+      min-width: 112px;
+    }
+
+    .progress-text {
+      font-size: 0.85rem;
+      line-height: 1;
+      letter-spacing: 0.2px;
+      color: #fff;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #ffd43b, #ff8c24);
+      border-radius: 99px;
+      box-shadow: 0 0 8px rgba(255, 175, 45, 0.8);
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .lang-btn {
+      padding: 0 13px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s;
+      font-family: inherit;
+    }
+
+    .lang-btn:active { transform: scale(0.93); }
+
+    .sound-btn {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      cursor: pointer;
+      font-size: 1.15rem;
+      transition: transform 0.15s ease;
+    }
+
+    .sound-btn:active { transform: scale(0.92); }
+    .sound-btn.muted { opacity: 0.55; }
+
+    /* Solar System Track */
+    .solar-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 22px;
+      padding: 14px 12px 9px;
+      box-shadow: var(--glass-shadow);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .orbit-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      padding: 0 2px;
+    }
+
+    .orbit-line {
+      position: absolute;
+      left: 16px;
+      right: 14px;
+      top: 50%;
+      height: 2px;
+      border-top: 2px dashed rgba(255, 255, 255, 0.24);
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+
+    .celestial {
+      position: relative;
+      z-index: 2;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .celestial.active-planet {
+      transform: scale(1.25);
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85));
+    }
+
+    /* 3D Sun & 8 Planets */
+    .sun {
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(circle at 35% 35%, #fff7b2 0%, #ffd43b 40%, #ff7b00 85%, #d9480f 100%);
+      box-shadow: 0 0 14px #ff9e00, 0 0 24px rgba(255, 162, 0, 0.5);
+    }
+
+    .mercury {
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle at 32% 30%, #e5e7eb 0%, #9ca3af 55%, #4b5563 100%);
+      box-shadow: inset -2px -2px 4px rgba(0,0,0,0.45);
+    }
+
+    .venus {
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle at 30% 30%, #fef3c7 0%, #eab308 55%, #92400e 100%);
+      box-shadow: inset -3px -3px 5px rgba(0,0,0,0.35), 0 0 7px rgba(250, 204, 21, 0.4);
+    }
+
+    .earth {
+      width: 20px;
+      height: 20px;
+      background:
+        radial-gradient(circle at 60% 35%, #4ade80 0%, #22c55e 26%, transparent 28%),
+        radial-gradient(circle at 30% 62%, #22c55e 0%, #16a34a 24%, transparent 26%),
+        radial-gradient(circle at 32% 30%, #7dd3fc 0%, #2563eb 58%, #1e3a8a 100%);
+      box-shadow: inset -3px -3px 5px rgba(0,0,0,0.4), 0 0 8px rgba(56, 189, 248, 0.55);
+    }
+
+    .mars {
+      width: 16px;
+      height: 16px;
+      background: radial-gradient(circle at 32% 28%, #fca5a5 0%, #ef4444 50%, #7f1d1d 100%);
+      box-shadow: inset -3px -3px 4px rgba(0,0,0,0.45), 0 0 7px rgba(239, 68, 68, 0.45);
+    }
+
+    .jupiter {
+      width: 26px;
+      height: 26px;
+      background:
+        repeating-linear-gradient(
+          -12deg,
+          #fef3c7 0px, #fef3c7 3px,
+          #d97706 3px, #d97706 6px,
+          #f59e0b 6px, #f59e0b 9px,
+          #92400e 9px, #92400e 11px
+        );
+      box-shadow: inset -5px -4px 8px rgba(0,0,0,0.5), inset 3px 3px 6px rgba(255,255,255,0.35);
+    }
+
+    .saturn-wrap {
+      position: relative;
+      z-index: 2;
+      width: 32px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.4s ease;
+    }
+
+    .saturn-wrap.active-planet {
+      transform: scale(1.22);
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85));
+    }
+
+    .saturn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #fef08a 0%, #d4a359 55%, #78552b 100%);
+      box-shadow: inset -3px -3px 5px rgba(0,0,0,0.45);
+      position: relative;
+      z-index: 2;
+    }
+
+    .saturn-ring {
+      position: absolute;
+      width: 36px;
+      height: 11px;
+      border: 3px solid rgba(253, 224, 155, 0.82);
+      border-radius: 50%;
+      transform: rotate(-20deg);
+      z-index: 3;
+      box-shadow: 0 0 4px rgba(253, 224, 155, 0.5);
+      pointer-events: none;
+    }
+
+    .uranus {
+      width: 19px;
+      height: 19px;
+      background: radial-gradient(circle at 32% 30%, #ccfbf1 0%, #2dd4bf 55%, #0f766e 100%);
+      box-shadow: inset -3px -3px 5px rgba(0,0,0,0.35), 0 0 8px rgba(45, 212, 191, 0.5);
+    }
+
+    .neptune {
+      width: 19px;
+      height: 19px;
+      background: radial-gradient(circle at 32% 30%, #93c5fd 0%, #2563eb 55%, #1e1b4b 100%);
+      box-shadow: inset -3px -3px 5px rgba(0,0,0,0.45), 0 0 8px rgba(59, 130, 246, 0.55);
+    }
+
+    /* Animated Rocket */
+    .rocket-actor {
+      position: absolute;
+      top: -12px;
+      left: 10%;
+      z-index: 5;
+      width: 38px;
+      height: 24px;
+      transition: left 0.75s cubic-bezier(0.34, 1.4, 0.64, 1);
+      pointer-events: none;
+      filter: drop-shadow(0 3px 8px rgba(255, 130, 30, 0.65));
+    }
+
+    .rocket-actor.flying {
+      animation: rocketBoost 0.75s ease-in-out;
+    }
+
+    @keyframes rocketBoost {
+      0% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-9px) scale(1.18) rotate(-8deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    .rocket-flame {
+      transform-origin: right center;
+      animation: flameFlicker 0.18s infinite alternate;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scaleX(0.82); opacity: 0.85; }
+      100% { transform: scaleX(1.22); opacity: 1; }
+    }
+
+    .planet-status {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Main Stage Card */
+    .stage-card {
+      flex: 1;
+      min-height: 0;
+      background: linear-gradient(155deg, rgba(139, 92, 246, 0.28) 0%, rgba(59, 130, 246, 0.16) 55%, rgba(30, 27, 75, 0.52) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-radius: 26px;
+      box-shadow: var(--glass-shadow), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      padding: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .stage-card.correct-glow {
+      border-color: rgba(74, 222, 128, 0.9);
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.55), inset 0 0 24px rgba(34, 197, 94, 0.22);
+    }
+
+    .slide-in {
+      animation: slideInCard 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideInCard {
+      0% { opacity: 0; transform: translateX(26px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 212, 59, 0.42);
+      color: var(--gold);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .question-text {
+      font-size: clamp(1.28rem, 5.2vw, 1.58rem);
+      font-weight: 700;
+      line-height: 1.42;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      max-width: 96%;
+    }
+
+    /* Correct Banner inside Stage */
+    .correct-banner {
+      margin-top: 14px;
+      padding: 10px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.32), rgba(16, 185, 129, 0.22));
+      border: 1.5px solid rgba(74, 222, 128, 0.75);
+      color: #dcfce7;
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: popUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popUp {
+      0% { opacity: 0; transform: scale(0.75) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Cute Alien Helper (Wrong Answer) */
+    .alien-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: popUp 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .alien-svg {
+      width: 78px;
+      height: 78px;
+      filter: drop-shadow(0 6px 14px rgba(34, 197, 94, 0.35));
+      animation: alienBob 2s ease-in-out infinite;
+    }
+
+    @keyframes alienBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .alien-arm {
+      transform-origin: 76px 56px;
+      animation: waveHand 0.65s ease-in-out infinite alternate;
+    }
+
+    @keyframes waveHand {
+      0% { transform: rotate(-16deg); }
+      100% { transform: rotate(24deg); }
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(134, 239, 172, 0.5);
+      border-radius: 18px;
+      padding: 11px 14px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 14px;
+      height: 14px;
+      background: rgba(74, 90, 140, 0.9);
+      border-left: 1.5px solid rgba(134, 239, 172, 0.5);
+      border-top: 1.5px solid rgba(134, 239, 172, 0.5);
+    }
+
+    .alien-answer {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #86efac;
+      margin-bottom: 4px;
+    }
+
+    .alien-fact {
+      font-size: 0.9rem;
+      line-height: 1.38;
+      color: #f1f5f9;
+      font-weight: 500;
+    }
+
+    /* Level Up & Final Trophy Screens */
+    .celebration-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      animation: popUp 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .big-icon {
+      font-size: 3.8rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 18px rgba(255, 212, 59, 0.65));
+      animation: floatIcon 2.2s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-9px) rotate(4deg); }
+    }
+
+    .cel-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 0 3px 14px rgba(255, 190, 30, 0.45);
+      line-height: 1.15;
+    }
+
+    .cel-desc {
+      font-size: 1.02rem;
+      color: #eef2ff;
+      line-height: 1.45;
+      max-width: 92%;
+      font-weight: 600;
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 212, 59, 0.16);
+      border: 1.5px solid rgba(255, 212, 59, 0.55);
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* 3D Pushable Primary Orange Button */
+    .primary-btn {
+      margin-top: 4px;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffa63b 0%, #ff7b14 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.12rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #c85200, 0 10px 22px rgba(255, 123, 20, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .primary-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #c85200, 0 4px 10px rgba(255, 123, 20, 0.35);
+    }
+
+    .primary-btn.compact {
+      padding: 9px 22px;
+      font-size: 0.98rem;
+      box-shadow: 0 4px 0 #c85200, 0 6px 14px rgba(255, 123, 20, 0.4);
+    }
+
+    .primary-btn.compact:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #c85200;
+    }
+
+    /* 2x2 Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      flex-shrink: 0;
+      padding-bottom: 4px;
+    }
+
+    .options-grid.hidden {
+      display: none;
+    }
+
+    .opt-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 62px;
+      padding: 10px 12px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(180deg, rgba(64, 68, 128, 0.85) 0%, rgba(44, 48, 96, 0.92) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(1.02rem, 4.1vw, 1.16rem);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(16, 18, 46, 0.95), 0 8px 18px rgba(0, 0, 0, 0.32);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.25s, border-color 0.25s;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(16, 18, 46, 0.95), 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-0 { background: #ff8c24; box-shadow: 0 0 10px #ff8c24; }
+    .dot-1 { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+    .dot-2 { background: #f472b6; box-shadow: 0 0 10px #f472b6; }
+    .dot-3 { background: #facc15; box-shadow: 0 0 10px #facc15; }
+
+    .opt-btn.is-correct {
+      background: linear-gradient(180deg, #34d399 0%, #16a34a 100%);
+      border-color: #86efac;
+      box-shadow: 0 5px 0 #14532d, 0 0 22px rgba(34, 197, 94, 0.7);
+      transform: scale(1.02);
+    }
+
+    .opt-btn.is-picked-wrong {
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.65) 0%, rgba(91, 33, 182, 0.75) 100%);
+      border-color: rgba(196, 181, 253, 0.7);
+      opacity: 0.78;
+    }
+
+    .opt-btn.is-dim {
+      opacity: 0.45;
+    }
+
+    /* Flying Star Animation */
+    .flying-star {
+      position: fixed;
+      z-index: 100;
+      font-size: 2.2rem;
+      pointer-events: none;
+      filter: drop-shadow(0 0 12px rgba(255, 212, 59, 0.9));
+      transition: left 0.7s cubic-bezier(0.25, 0.9, 0.35, 1), top 0.7s cubic-bezier(0.25, 0.9, 0.35, 1), transform 0.7s ease, opacity 0.7s ease;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    @media (max-height: 640px) {
+      .app-shell { padding: 8px 10px 10px; gap: 7px; }
+      .solar-card { padding: 10px 10px 6px; }
+      .opt-btn { min-height: 52px; font-size: 0.98rem; }
+      .stage-card { padding: 12px 14px; }
+      .alien-svg { width: 62px; height: 62px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Space Background -->
+  <div class="space-bg" id="spaceBg">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <main class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="pill star-pill" id="starPill">
+        <span>⭐</span>
+        <span id="starCount">০</span>
+      </div>
+
+      <div class="pill progress-pill">
+        <div class="progress-text" id="progressText">প্রশ্ন ১/১০</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <button class="pill lang-btn" id="langBtn" type="button">English</button>
+      <button class="pill sound-btn" id="soundBtn" type="button" aria-label="Sound">🔊</button>
+    </header>
+
+    <!-- Solar System Track -->
+    <section class="solar-card">
+      <div class="orbit-row" id="orbitRow">
+        <div class="orbit-line"></div>
+        <div class="celestial sun" title="Sun"></div>
+        <div class="celestial mercury" data-planet="0"></div>
+        <div class="celestial venus" data-planet="1"></div>
+        <div class="celestial earth" data-planet="2"></div>
+        <div class="celestial mars" data-planet="3"></div>
+        <div class="celestial jupiter" data-planet="4"></div>
+        <div class="saturn-wrap" data-planet="5">
+          <div class="saturn"></div>
+          <div class="saturn-ring"></div>
+        </div>
+        <div class="celestial uranus" data-planet="6"></div>
+        <div class="celestial neptune" data-planet="7"></div>
+
+        <!-- Rocket SVG -->
+        <div class="rocket-actor" id="rocketActor">
+          <svg viewBox="0 0 64 36" width="38" height="24" fill="none">
+            <g class="rocket-flame">
+              <path d="M16 18 L2 13 L8 18 L2 23 Z" fill="#ff9e00"/>
+              <path d="M16 18 L6 15 L10 18 L6 21 Z" fill="#fff3b0"/>
+            </g>
+            <path d="M20 10 L13 4 L25 9 Z" fill="#ef4444"/>
+            <path d="M20 26 L13 32 L25 27 Z" fill="#ef4444"/>
+            <path d="M16 12 C24 8, 42 8, 54 18 C42 28, 24 28, 16 24 Z" fill="#f8fafc"/>
+            <path d="M44 12 C49 14, 52 16, 54 18 C52 20, 49 22, 44 24 Z" fill="#ef4444"/>
+            <circle cx="33" cy="18" r="5" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="34.5" cy="16.5" r="1.5" fill="#ffffff"/>
+          </svg>
+        </div>
+      </div>
+      <div class="planet-status" id="planetStatus">🚀 এখন: বুধ</div>
+    </section>
+
+    <!-- Main Question / Celebration Stage -->
+    <section class="stage-card" id="stageCard"></section>
+
+    <!-- 2x2 Pushable Answer Buttons -->
+    <section class="options-grid" id="optionsGrid"></section>
+  </main>
+
+  <script>
+    // ============== DATA & TRANSLATIONS ==============
+    const PLANETS = [
+      { bn: "বুধ", en: "Mercury" },
+      { bn: "শুক্র", en: "Venus" },
+      { bn: "পৃথিবী", en: "Earth" },
+      { bn: "মঙ্গল", en: "Mars" },
+      { bn: "বৃহস্পতি", en: "Jupiter" },
+      { bn: "শনি", en: "Saturn" },
+      { bn: "ইউরেনাস", en: "Uranus" },
+      { bn: "নেপচুন", en: "Neptune" }
+    ];
+
+    const QUESTIONS = [
+      // Level 1: Easy (1-5)
+      {
+        level: 1,
+        q: { bn: "আমাদের সৌরজগতের কেন্দ্রে কী আছে?", en: "What is at the center of our solar system?" },
+        options: [
+          { bn: "সূর্য", en: "The Sun", correct: true },
+          { bn: "চাঁদ", en: "The Moon", correct: false },
+          { bn: "পৃথিবী", en: "Earth", correct: false },
+          { bn: "মঙ্গল", en: "Mars", correct: false }
+        ],
+        fact: {
+          bn: "সূর্য একটি বিশাল জ্বলন্ত নক্ষত্র! এর চারপাশে সব গ্রহ ঘোরে।",
+          en: "The Sun is a giant glowing star! All the planets orbit around it."
+        }
+      },
+      {
+        level: 1,
+        q: { bn: "আমরা কোন গ্রহে বাস করি?", en: "Which planet do we live on?" },
+        options: [
+          { bn: "পৃথিবী", en: "Earth", correct: true },
+          { bn: "মঙ্গল", en: "Mars", correct: false },
+          { bn: "বৃহস্পতি", en: "Jupiter", correct: false },
+          { bn: "শুক্র", en: "Venus", correct: false }
+        ],
+        fact: {
+          bn: "পৃথিবীই একমাত্র গ্রহ যেখানে প্রাণ, বাতাস আর নীল সাগর আছে!",
+          en: "Earth is the only known planet with life, air, and blue oceans!"
+        }
+      },
+      {
+        level: 1,
+        q: { bn: "কোন গ্রহকে 'লাল গ্রহ' বলা হয়?", en: "Which planet is called the 'Red Planet'?" },
+        options: [
+          { bn: "মঙ্গল", en: "Mars", correct: true },
+          { bn: "বুধ", en: "Mercury", correct: false },
+          { bn: "শনি", en: "Saturn", correct: false },
+          { bn: "নেপচুন", en: "Neptune", correct: false }
+        ],
+        fact: {
+          bn: "মঙ্গলের মাটিতে মরিচার মতো লাল ধুলো থাকায় একে লাল দেখায়!",
+          en: "Mars looks red because its soil is full of rusty red iron dust!"
+        }
+      },
+      {
+        level: 1,
+        q: { bn: "আমাদের সৌরজগতের সবচেয়ে বড় গ্রহ কোনটি?", en: "Which is the biggest planet in our solar system?" },
+        options: [
+          { bn: "বৃহস্পতি", en: "Jupiter", correct: true },
+          { bn: "শনি", en: "Saturn", correct: false },
+          { bn: "পৃথিবী", en: "Earth", correct: false },
+          { bn: "ইউরেনাস", en: "Uranus", correct: false }
+        ],
+        fact: {
+          bn: "বৃহস্পতি এত বড় যে এর ভেতরে ১,৩০০টিরও বেশি পৃথিবী এঁটে যাবে!",
+          en: "Jupiter is so huge that over 1,300 Earths could fit inside it!"
+        }
+      },
+      {
+        level: 1,
+        q: { bn: "কোন গ্রহের চারপাশে বড় সুন্দর বলয় (ring) আছে?", en: "Which planet has big, beautiful rings around it?" },
+        options: [
+          { bn: "শনি", en: "Saturn", correct: true },
+          { bn: "পৃথিবী", en: "Earth", correct: false },
+          { bn: "বুধ", en: "Mercury", correct: false },
+          { bn: "মঙ্গল", en: "Mars", correct: false }
+        ],
+        fact: {
+          bn: "শনির বলয়গুলো কোটি কোটি বরফ আর পাথরের টুকরো দিয়ে তৈরি!",
+          en: "Saturn's rings are made of billions of chunks of ice and rock!"
+        }
+      },
+      // Level 2: Slightly Harder (6-10)
+      {
+        level: 2,
+        q: { bn: "সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?", en: "Which planet is closest to the Sun?" },
+        options: [
+          { bn: "বুধ", en: "Mercury", correct: true },
+          { bn: "শুক্র", en: "Venus", correct: false },
+          { bn: "মঙ্গল", en: "Mars", correct: false },
+          { bn: "পৃথিবী", en: "Earth", correct: false }
+        ],
+        fact: {
+          bn: "বুধ সূর্যের সবচেয়ে কাছে এবং সবচেয়ে ছোট গ্রহ! মাত্র ৮৮ দিনে এর এক বছর হয়।",
+          en: "Mercury is the closest and smallest planet! Its year is only 88 days."
+        }
+      },
+      {
+        level: 2,
+        q: { bn: "আমাদের সৌরজগতের সবচেয়ে গরম গ্রহ কোনটি?", en: "Which is the hottest planet in our solar system?" },
+        options: [
+          { bn: "শুক্র", en: "Venus", correct: true },
+          { bn: "বুধ", en: "Mercury", correct: false },
+          { bn: "মঙ্গল", en: "Mars", correct: false },
+          { bn: "বৃহস্পতি", en: "Jupiter", correct: false }
+        ],
+        fact: {
+          bn: "শুক্রের ঘন মেঘ তাপ আটকে রাখে, তাই এটি বুধের চেয়েও বেশি গরম!",
+          en: "Venus has thick clouds that trap heat, making it hotter than Mercury!"
+        }
+      },
+      {
+        level: 2,
+        q: { bn: "কোন গ্রহটি সূর্য থেকে সবচেয়ে দূরে আছে?", en: "Which planet is farthest from the Sun?" },
+        options: [
+          { bn: "নেপচুন", en: "Neptune", correct: true },
+          { bn: "ইউরেনাস", en: "Uranus", correct: false },
+          { bn: "শনি", en: "Saturn", correct: false },
+          { bn: "মঙ্গল", en: "Mars", correct: false }
+        ],
+        fact: {
+          bn: "নেপচুন সূর্য থেকে সবচেয়ে দূরে, আর সেখানে দারুণ জোরে বাতাস বয়!",
+          en: "Neptune is the farthest planet and has super-fast icy winds!"
+        }
+      },
+      {
+        level: 2,
+        q: { bn: "কোন গ্রহটি একপাশে কাত হয়ে সূর্যের চারপাশে ঘোরে?", en: "Which planet spins tilted on its side?" },
+        options: [
+          { bn: "ইউরেনাস", en: "Uranus", correct: true },
+          { bn: "শনি", en: "Saturn", correct: false },
+          { bn: "বৃহস্পতি", en: "Jupiter", correct: false },
+          { bn: "বুধ", en: "Mercury", correct: false }
+        ],
+        fact: {
+          bn: "ইউরেনাস প্রায় কাত হয়ে একটি গড়িয়ে চলা বলের মতো সূর্যের চারপাশে ঘোরে!",
+          en: "Uranus is tilted on its side, so it rolls around the Sun like a ball!"
+        }
+      },
+      {
+        level: 2,
+        q: { bn: "পৃথিবীর একমাত্র প্রাকৃতিক উপগ্রহ কোনটি?", en: "What is Earth's only natural satellite?" },
+        options: [
+          { bn: "চাঁদ", en: "The Moon", correct: true },
+          { bn: "সূর্য", en: "The Sun", correct: false },
+          { bn: "মঙ্গল", en: "Mars", correct: false },
+          { bn: "শুক্র", en: "Venus", correct: false }
+        ],
+        fact: {
+          bn: "চাঁদ পৃথিবীর চারপাশে ঘুরতে প্রায় ২৭ দিন সময় নেয় এবং রাতের আকাশ সাজায়!",
+          en: "The Moon takes about 27 days to orbit Earth and lights up our night sky!"
+        }
+      }
+    ];
+
+    const UI = {
+      bn: {
+        langBtn: "English",
+        progress: (n, total) => `প্রশ্ন ${toBnNum(n)}/${toBnNum(total)}`,
+        nowAt: (p) => `🚀 এখন: ${p}`,
+        level1: "⭐ লেভেল ১ • সহজ",
+        level2: "🚀 লেভেল ২ • একটু কঠিন",
+        goodJob: "Good job Jannat! 🎉",
+        correctLabel: (ans) => `ঠিক উত্তর: ${ans} ✨`,
+        nextBtn: "পরের প্রশ্ন ➜",
+        levelUpTitle: "Level Up! 🎉",
+        levelUpDesc: "তুমি প্রথম ৫টা প্রশ্ন শেষ করেছো! এবার একটু কঠিন প্রশ্ন আসছে।",
+        levelUpBtn: "চলো সামনে যাই 🚀",
+        finishTitle: "দারুণ খেলেছো জান্নাত! 🏆",
+        finishStars: (s, t) => `মোট তারা: ${toBnNum(s)} / ${toBnNum(t)}`,
+        finishMsgHigh: "ওয়াও! তুমি তো সত্যিকারের মহাকাশ বিজ্ঞানী হয়ে গেছো!",
+        finishMsgMid: "অসাধারণ চেষ্টা! মহাকাশ সম্পর্কে তুমি অনেক কিছু শিখে গেছো!",
+        finishMsgLow: "খুব ভালো চেষ্টা! আবার খেললে আরও অনেক তারা জিতবে!",
+        playAgain: "আবার খেলো 🔄"
+      },
+      en: {
+        langBtn: "বাংলা",
+        progress: (n, total) => `Question ${n}/${total}`,
+        nowAt: (p) => `🚀 Now at: ${p}`,
+        level1: "⭐ Level 1 • Easy",
+        level2: "🚀 Level 2 • Challenge",
+        goodJob: "Good job Jannat! 🎉",
+        correctLabel: (ans) => `Right answer: ${ans} ✨`,
+        nextBtn: "Next Question ➜",
+        levelUpTitle: "Level Up! 🎉",
+        levelUpDesc: "You finished the first 5 questions! Ready for a fun challenge?",
+        levelUpBtn: "Let's Go 🚀",
+        finishTitle: "Amazing Job Jannat! 🏆",
+        finishStars: (s, t) => `Total Stars: ${s} / ${t}`,
+        finishMsgHigh: "Wow! You are a true Space Explorer!",
+        finishMsgMid: "Awesome effort! You learned so much about our Solar System!",
+        finishMsgLow: "Great try! Play again to collect even more stars!",
+        playAgain: "Play Again 🔄"
+      }
+    };
+
+    function toBnNum(num) {
+      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/\d/g, d => bnDigits[d]);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ============== WEB AUDIO SOUND ENGINE ==============
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playStarSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.065 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.065 + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.065);
+        osc.stop(now + idx * 0.065 + 0.26);
+      });
+    }
+
+    function playClapSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      for (let i = 0; i < 7; i++) {
+        const start = now + i * 0.085 + (Math.random() * 0.02);
+        const bufferSize = Math.floor(ctx.sampleRate * 0.07);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let j = 0; j < bufferSize; j++) {
+          data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (bufferSize * 0.25));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1100 + Math.random() * 450;
+        filter.Q.value = 1.2;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.24, start);
+        gain.gain.exponentialRampToValueAtTime(0.005, start + 0.07);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(start);
+      }
+    }
+
+    function playGentleWrongSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const freqs = [392, 330];
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.12);
+        gain.gain.setValueAtTime(0.12, now + idx * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.12);
+        osc.stop(now + idx * 0.12 + 0.24);
+      });
+    }
+
+    function playLevelUpSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const melody = [
+        { f: 523.25, t: 0, d: 0.14 },
+        { f: 659.25, t: 0.11, d: 0.14 },
+        { f: 783.99, t: 0.22, d: 0.14 },
+        { f: 1046.5, t: 0.34, d: 0.45 }
+      ];
+      melody.forEach(n => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(n.f, now + n.t);
+        gain.gain.setValueAtTime(0.001, now + n.t);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + n.t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.t);
+        osc.stop(now + n.t + n.d + 0.02);
+      });
+    }
+
+    function speakGoodJob() {
+      if (!soundEnabled) return;
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance("Good job Jannat!");
+          utter.lang = "en-US";
+          utter.rate = 0.98;
+          utter.pitch = 1.2;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {}
+    }
+
+    // ============== CONFETTI ENGINE ==============
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 75) {
+      const colors = ['#ffd43b', '#ff8c24', '#38bdf8', '#f472b6', '#4ade80', '#a78bfa'];
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: window.innerWidth * (0.15 + Math.random() * 0.7),
+          y: -15 - Math.random() * 120,
+          w: 7 + Math.random() * 6,
+          h: 5 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 5,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.rot += p.vRot;
+        if (p.y > confettiCanvas.height - 60) p.alpha -= 0.025;
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.alpha);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.alpha > 0 && p.y < confettiCanvas.height + 30);
+      if (confettiPieces.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    // ============== FLYING STAR ANIMATION ==============
+    function flyStarFromElement(sourceEl) {
+      const targetEl = document.getElementById('starPill');
+      const sRect = sourceEl.getBoundingClientRect();
+      const tRect = targetEl.getBoundingClientRect();
+
+      const star = document.createElement('div');
+      star.className = 'flying-star';
+      star.textContent = '⭐';
+      star.style.left = (sRect.left + sRect.width / 2 - 18) + 'px';
+      star.style.top = (sRect.top + sRect.height / 2 - 18) + 'px';
+      document.body.appendChild(star);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          star.style.left = (tRect.left + tRect.width / 2 - 14) + 'px';
+          star.style.top = (tRect.top + tRect.height / 2 - 14) + 'px';
+          star.style.transform = 'scale(0.55) rotate(360deg)';
+          star.style.opacity = '0.25';
+        });
+      });
+
+      setTimeout(() => {
+        star.remove();
+        targetEl.classList.remove('pop');
+        void targetEl.offsetWidth;
+        targetEl.classList.add('pop');
+      }, 700);
+    }
+
+    // ============== BACKGROUND STARS ==============
+    function initStars() {
+      const bg = document.getElementById('spaceBg');
+      for (let i = 0; i < 48; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'star-dot';
+        const size = (1.5 + Math.random() * 2.5).toFixed(1) + 'px';
+        dot.style.width = size;
+        dot.style.height = size;
+        dot.style.left = (Math.random() * 100) + '%';
+        dot.style.top = (Math.random() * 100) + '%';
+        dot.style.setProperty('--dur', (2 + Math.random() * 3.5).toFixed(1) + 's');
+        dot.style.animationDelay = (Math.random() * 3).toFixed(1) + 's';
+        bg.appendChild(dot);
+      }
+    }
+
+    // ============== GAME STATE ==============
+    let lang = 'bn';
+    let currentIdx = 0;
+    let stars = 0;
+    let planetIdx = 0;
+    let mode = 'question';
+    let currentOptions = [];
+    let pickedIndex = -1;
+    let autoNextTimer = null;
+
+    const starCountEl = document.getElementById('starCount');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const langBtn = document.getElementById('langBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const planetStatusEl = document.getElementById('planetStatus');
+    const rocketActor = document.getElementById('rocketActor');
+    const stageCard = document.getElementById('stageCard');
+    const optionsGrid = document.getElementById('optionsGrid');
+
+    function positionRocket(animate = false) {
+      const targetPlanet = document.querySelector(`[data-planet="${planetIdx}"]`);
+      const orbitRow = document.getElementById('orbitRow');
+      if (!targetPlanet || !orbitRow) return;
+
+      document.querySelectorAll('[data-planet]').forEach(el => el.classList.remove('active-planet'));
+      targetPlanet.classList.add('active-planet');
+
+      const rowRect = orbitRow.getBoundingClientRect();
+      const pRect = targetPlanet.getBoundingClientRect();
+      const centerX = (pRect.left - rowRect.left) + (pRect.width / 2) - 19;
+      rocketActor.style.left = Math.max(0, centerX) + 'px';
+
+      if (animate) {
+        rocketActor.classList.remove('flying');
+        void rocketActor.offsetWidth;
+        rocketActor.classList.add('flying');
+      }
+      planetStatusEl.textContent = UI[lang].nowAt(PLANETS[planetIdx][lang]);
+    }
+
+    function updateHeader() {
+      starCountEl.textContent = lang === 'bn' ? toBnNum(stars) : stars;
+      const displayQ = Math.min(currentIdx + 1, QUESTIONS.length);
+      progressTextEl.textContent = UI[lang].progress(displayQ, QUESTIONS.length);
+      const pct = mode === 'finish' ? 100 : (displayQ / QUESTIONS.length) * 100;
+      progressFillEl.style.width = pct + '%';
+      langBtn.textContent = UI[lang].langBtn;
+      planetStatusEl.textContent = UI[lang].nowAt(PLANETS[planetIdx][lang]);
+    }
+
+    function getAlienSVG() {
+      return `
+        <svg class="alien-svg" viewBox="0 0 100 100" fill="none">
+          <line x1="36" y1="22" x2="29" y2="10" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="28" cy="9" r="5" fill="#fde047"/>
+          <line x1="64" y1="22" x2="71" y2="10" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="72" cy="9" r="5" fill="#fde047"/>
+          <path d="M24 58 Q12 64 16 74" stroke="#4ade80" stroke-width="7" stroke-linecap="round"/>
+          <g class="alien-arm">
+            <path d="M76 56 Q90 46 88 33" stroke="#4ade80" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="88" cy="31" r="4.5" fill="#86efac"/>
+          </g>
+          <ellipse cx="50" cy="56" rx="31" ry="30" fill="url(#alienGrad)"/>
+          <circle cx="31" cy="59" r="4.5" fill="#f472b6" opacity="0.45"/>
+          <circle cx="69" cy="59" r="4.5" fill="#f472b6" opacity="0.45"/>
+          <circle cx="39" cy="48" r="8.5" fill="#ffffff"/>
+          <circle cx="61" cy="48" r="8.5" fill="#ffffff"/>
+          <circle cx="40.5" cy="48" r="4.8" fill="#0f172a"/>
+          <circle cx="62.5" cy="48" r="4.8" fill="#0f172a"/>
+          <circle cx="42" cy="46" r="1.8" fill="#ffffff"/>
+          <circle cx="64" cy="46" r="1.8" fill="#ffffff"/>
+          <path d="M40 64 Q50 73 60 64" stroke="#064e3b" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <defs>
+            <radialGradient id="alienGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#86efac"/>
+              <stop offset="60%" stop-color="#22c55e"/>
+              <stop offset="100%" stop-color="#15803d"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      `;
+    }
+
+    function loadQuestion(index) {
+      clearTimeout(autoNextTimer);
+      currentIdx = index;
+      mode = 'question';
+      pickedIndex = -1;
+      currentOptions = shuffle(QUESTIONS[currentIdx].options);
+      render();
+    }
+
+    function render() {
+      updateHeader();
+      stageCard.classList.remove('correct-glow', 'slide-in');
+      void stageCard.offsetWidth;
+
+      if (mode === 'levelup') {
+        optionsGrid.classList.add('hidden');
+        stageCard.innerHTML = `
+          <div class="celebration-view">
+            <div class="big-icon">🚀</div>
+            <div class="cel-title">${UI[lang].levelUpTitle}</div>
+            <div class="cel-desc">${UI[lang].levelUpDesc}</div>
+            <button class="primary-btn" id="levelUpNextBtn" type="button">${UI[lang].levelUpBtn}</button>
+          </div>
+        `;
+        document.getElementById('levelUpNextBtn').addEventListener('click', () => {
+          loadQuestion(5);
+        });
+        return;
+      }
+
+      if (mode === 'finish') {
+        optionsGrid.classList.add('hidden');
+        const msg = stars >= 8 ? UI[lang].finishMsgHigh : (stars >= 5 ? UI[lang].finishMsgMid : UI[lang].finishMsgLow);
+        stageCard.innerHTML = `
+          <div class="celebration-view">
+            <div class="big-icon">🏆</div>
+            <div class="cel-title">${UI[lang].finishTitle}</div>
+            <div class="score-badge">⭐ ${UI[lang].finishStars(stars, QUESTIONS.length)}</div>
+            <div class="cel-desc">${msg}</div>
+            <button class="primary-btn" id="playAgainBtn" type="button">${UI[lang].playAgain}</button>
+          </div>
+        `;
+        document.getElementById('playAgainBtn').addEventListener('click', restartGame);
+        return;
+      }
+
+      const qObj = QUESTIONS[currentIdx];
+      const levelText = qObj.level === 1 ? UI[lang].level1 : UI[lang].level2;
+
+      if (mode === 'wrong') {
+        const rightOpt = currentOptions.find(o => o.correct);
+        stageCard.innerHTML = `
+          <div class="alien-box">
+            ${getAlienSVG()}
+            <div class="speech-bubble">
+              <div class="alien-answer">${UI[lang].correctLabel(rightOpt[lang])}</div>
+              <div class="alien-fact">${qObj.fact[lang]}</div>
+            </div>
+            <button class="primary-btn compact" id="nextAfterWrongBtn" type="button">${UI[lang].nextBtn}</button>
+          </div>
+        `;
+        document.getElementById('nextAfterWrongBtn').addEventListener('click', goNextStep);
+      } else {
+        if (mode === 'question') stageCard.classList.add('slide-in');
+        if (mode === 'correct') stageCard.classList.add('correct-glow');
+        stageCard.innerHTML = `
+          <div class="level-badge">${levelText}</div>
+          <div class="question-text">${qObj.q[lang]}</div>
+          ${mode === 'correct' ? `<div class="correct-banner">🌟 ${UI[lang].goodJob}</div>` : ''}
+        `;
+      }
+
+      optionsGrid.classList.remove('hidden');
+      optionsGrid.innerHTML = '';
+      currentOptions.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        if (mode !== 'question') {
+          btn.disabled = true;
+          if (opt.correct) btn.classList.add('is-correct');
+          else if (i === pickedIndex) btn.classList.add('is-picked-wrong');
+          else btn.classList.add('is-dim');
+        }
+        btn.innerHTML = `<span class="opt-dot dot-${i}"></span><span>${opt[lang]}</span>`;
+        btn.addEventListener('click', () => handleAnswer(i, btn));
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(idx, btnEl) {
+      if (mode !== 'question') return;
+      pickedIndex = idx;
+      const chosen = currentOptions[idx];
+
+      if (chosen.correct) {
+        mode = 'correct';
+        stars++;
+        if (planetIdx < PLANETS.length - 1) {
+          planetIdx++;
+        }
+        playStarSound();
+        playClapSound();
+        speakGoodJob();
+        flyStarFromElement(btnEl);
+        positionRocket(true);
+        render();
+
+        autoNextTimer = setTimeout(() => {
+          goNextStep();
+        }, 1650);
+      } else {
+        mode = 'wrong';
+        playGentleWrongSound();
+        render();
+      }
+    }
+
+    function goNextStep() {
+      clearTimeout(autoNextTimer);
+      if (currentIdx === 4) {
+        mode = 'levelup';
+        playLevelUpSound();
+        launchConfetti(85);
+        render();
+      } else if (currentIdx >= QUESTIONS.length - 1) {
+        mode = 'finish';
+        playLevelUpSound();
+        launchConfetti(110);
+        render();
+      } else {
+        loadQuestion(currentIdx + 1);
+      }
+    }
+
+    function restartGame() {
+      clearTimeout(autoNextTimer);
+      stars = 0;
+      planetIdx = 0;
+      positionRocket(true);
+      loadQuestion(0);
+    }
+
+    // ============== CONTROLS ==============
+    langBtn.addEventListener('click', () => {
+      lang = lang === 'bn' ? 'en' : 'bn';
+      render();
+    });
+
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+      soundBtn.classList.toggle('muted', !soundEnabled);
+    });
+
+    window.addEventListener('resize', () => positionRocket(false));
+
+    // ============== INIT ==============
+    initStars();
+    loadQuestion(0);
+    setTimeout(() => positionRocket(false), 60);
+  </script>
+</body>
+</html>
